@@ -55,5 +55,26 @@ function guardarCliente(){
 
   clientes.push(cliente);
 
-  console.log(clientes);
+  pintarClientes()
+}
+
+function pintarClientes(){
+    let elementosCliente;
+    let contenidoTabla = "";
+    let cmpTabla = document.getElementById("tablaClientes");
+    contenidoTabla += "<tr>";
+    for(let i = 0; i < clientes.length; i++){
+    elementosCliente = clientes[i]
+    contenidoTabla += "<td>"+elementosCliente.cedula+"</td>";
+    contenidoTabla += "<td>"+elementosCliente.nombre+"</td>";
+    contenidoTabla += "<td>"+elementosCliente.apellido+"</td>";
+    contenidoTabla += "<td>"+elementosCliente.ingresos+"</td>";
+    contenidoTabla += "<td>"+elementosCliente.egresos+"</td>";
+    }
+    contenidoTabla += "<td>";
+    contenidoTabla += "<button>Actualizar</button>";
+    contenidoTabla += "<button>Eliminar</button>";
+    contenidoTabla += "</td>";
+
+    cmpTabla.innerHTML = contenidoTabla
 }
