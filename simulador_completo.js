@@ -37,3 +37,23 @@ function guardarTasa(){
     mostrarTexto("mensajeTasa","La tasa debe estar entre 10% y 20%")
   }
 }
+
+function guardarCliente(){
+  let txtcedula = recuperaraTexto("txtCedula")
+  let txtnombre = recuperaraTexto("txtNombre")
+  let txtapellido = recuperaraTexto("txtApellido")
+  let txtingresos = recuperarInt("txtIngresos")
+  let txtegresos = recuperarInt("txtEgresos")
+
+  let cliente = {
+    cedula: txtcedula,
+    nombre: txtnombre,
+    apellido: txtapellido,
+    ingresos: txtingresos,
+    egresos: txtegresos
+  }
+
+  clientes.push(cliente);
+
+  console.log(clientes);
+}
