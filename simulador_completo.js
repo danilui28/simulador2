@@ -67,10 +67,11 @@ function guardarCliente(){
     clienteExistente.egresos = txtegresos
 
     clienteSeleccionado = null
-    
+
   }
 
   pintarClientes()
+  limpiar()
 }
 
 function pintarClientes(){
@@ -115,4 +116,12 @@ function seleccionarCliente(cedula) {
     mostrarTextoEnCaja("txtIngresos", cliente.ingresos)
     mostrarTextoEnCaja("txtEgresos", cliente.egresos)
   }
+}
+
+function limpiar() { 
+  mostrarTextoEnCaja("txtCedula", "") 
+  mostrarTextoEnCaja("txtNombre", "") 
+  mostrarTextoEnCaja("txtApellido", "") 
+  mostrarTextoEnCaja("txtIngresos", "") 
+  mostrarTextoEnCaja("txtEgresos", "") 
 }
