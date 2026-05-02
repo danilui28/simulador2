@@ -45,15 +45,30 @@ function guardarCliente(){
   let txtingresos = recuperarInt("txtIngresos")
   let txtegresos = recuperarInt("txtEgresos")
 
-  let cliente = {
-    cedula: txtcedula,
-    nombre: txtnombre,
-    apellido: txtapellido,
-    ingresos: txtingresos,
-    egresos: txtegresos
-  }
+  let clienteExistente = buscarCliente(txtcedula)
 
-  clientes.push(cliente);
+  if (clienteExistente == null){
+
+    let cliente = {
+      cedula: txtcedula,
+      nombre: txtnombre,
+      apellido: txtapellido,
+      ingresos: txtingresos,
+      egresos: txtegresos
+
+    }
+    clientes.push(cliente);
+
+  } else {
+
+    clienteExistente.nombre = txtnombre 
+    clienteExistente.apellido = txtapellido 
+    clienteExistente.ingresos = txtingresos 
+    clienteExistente.egresos = txtegresos
+
+    clienteSeleccionado = null
+    
+  }
 
   pintarClientes()
 }
