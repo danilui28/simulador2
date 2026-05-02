@@ -62,19 +62,42 @@ function pintarClientes(){
     let elementosCliente;
     let contenidoTabla = "";
     let cmpTabla = document.getElementById("tablaClientes");
-    contenidoTabla += "<tr>";
+
     for(let i = 0; i < clientes.length; i++){
     elementosCliente = clientes[i]
+    contenidoTabla += "<tr>";
     contenidoTabla += "<td>"+elementosCliente.cedula+"</td>";
     contenidoTabla += "<td>"+elementosCliente.nombre+"</td>";
     contenidoTabla += "<td>"+elementosCliente.apellido+"</td>";
     contenidoTabla += "<td>"+elementosCliente.ingresos+"</td>";
     contenidoTabla += "<td>"+elementosCliente.egresos+"</td>";
-    }
     contenidoTabla += "<td>";
-    contenidoTabla += "<button>Actualizar</button>";
+    contenidoTabla += `<button onclick="seleccionarCliente('`+elementosCliente.cedula+`')">Actualizar</button>`;
     contenidoTabla += "<button>Eliminar</button>";
     contenidoTabla += "</td>";
-
+    }
     cmpTabla.innerHTML = contenidoTabla
+}
+
+function buscarCliente(cedula){
+  for(let i = 0; i < clientes.length; i++){
+    if(clientes[i].cedula == cedula){
+      return clientes[i];
+    }
+  }
+  return null;
+}
+
+function seleccionarCliente(cedula) {
+  let cliente = buscarCliente(cedula)
+  
+  clienteSeleccionado = cliente
+  
+  if (cliente !== null) {
+    mostrarTextoEnCaja("txtCedula", cliente.cedula)
+    mostrarTextoEnCaja("txtNombre", cliente.nombre)
+    mostrarTextoEnCaja("txtApellido", cliente.apellido)
+    mostrarTextoEnCaja("txtIngresos", cliente.ingresos)
+    mostrarTextoEnCaja("txtEgresos", cliente.egresos)
+  }
 }
