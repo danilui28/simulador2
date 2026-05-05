@@ -94,7 +94,7 @@ function pintarClientes(){
     contenidoTabla += "<td>";
     contenidoTabla += `<button onclick="seleccionarCliente('`+elementosCliente.cedula+`')">Actualizar</button>`;
     contenidoTabla += "<button>Eliminar</button>";
-    contenidoTabla += "</td>";
+    contenidoTabla += "</td></tr>";
     }
     cmpTabla.innerHTML = contenidoTabla
 }
@@ -128,4 +128,33 @@ function limpiar() {
   mostrarTextoEnCaja("txtApellido", "") 
   mostrarTextoEnCaja("txtIngresos", "") 
   mostrarTextoEnCaja("txtEgresos", "") 
+}
+
+function buscarClienteCredito(){
+  let cedula = recuperaraTexto("buscarCedulaCredito")
+
+  let clienteExistente = buscarCliente(cedula)
+
+  let elementosCliente;
+  let contenidoTabla = "";
+  let cmpTabla = document.getElementById("datosClienteCredito");
+
+  if (clienteExistente !== null){
+
+  for(let i = 0; i < clientes.length; i++){
+    elementosCliente = clientes[i]
+    contenidoTabla += "<h3>Datos del Cliente</h3>";
+    contenidoTabla += "<p><strong>Cédula: </strong>"+elementosCliente.cedula+"</p>";
+    contenidoTabla += "<p><strong>Nombre: </strong>"+elementosCliente.nombre+"</p>";
+    contenidoTabla += "<p><strong>Apellido: </strong>"+elementosCliente.apellido+"</p>";
+    contenidoTabla += "<p><strong>Ingresos: </strong>"+elementosCliente.ingresos+"</p>";
+    contenidoTabla += "<p><strong>Egresos: </strong>"+elementosCliente.egresos+"</p>";
+    }
+    cmpTabla.innerHTML = contenidoTabla
+
+  } else {
+
+    alert("El cliente no fue encontrado")
+
+  }
 }
