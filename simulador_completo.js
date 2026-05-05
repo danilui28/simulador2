@@ -19,6 +19,10 @@ function ocultarSecciones(){
   let componente2 = document.getElementById("clientes");
   let listaClass2 = componente2.classList;
   listaClass2.remove("activa");
+
+  let componente3 = document.getElementById("credito");
+  let listaClass3 = componente3.classList;
+  listaClass3.remove("activa");
 }
 
 function mostrarSeccion(id){
