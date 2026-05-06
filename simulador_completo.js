@@ -127,34 +127,72 @@ function limpiar() {
   mostrarTextoEnCaja("txtNombre", "") 
   mostrarTextoEnCaja("txtApellido", "") 
   mostrarTextoEnCaja("txtIngresos", "") 
-  mostrarTextoEnCaja("txtEgresos", "") 
+  mostrarTextoEnCaja("txtEgresos", "")
+  mostrarTextoEnCaja("montoCredito", "")
+  mostrarTextoEnCaja("plazoCredito", "")
 }
 
 function buscarClienteCredito(){
-  let cedula = recuperaraTexto("buscarCedulaCredito")
+  let cedula = recuperaraTexto("buscarCedulaCredito");
+  let clienteExistente = buscarCliente(cedula);
 
-  let clienteExistente = buscarCliente(cedula)
-
-  let elementosCliente;
-  let contenidoTabla = "";
   let cmpTabla = document.getElementById("datosClienteCredito");
 
   if (clienteExistente !== null){
 
-  for(let i = 0; i < clientes.length; i++){
-    elementosCliente = clientes[i]
+    clienteSeleccionado = clienteExistente;
+
+    let contenidoTabla = "";
+
     contenidoTabla += "<h3>Datos del Cliente</h3>";
-    contenidoTabla += "<p><strong>Cédula: </strong>"+elementosCliente.cedula+"</p>";
-    contenidoTabla += "<p><strong>Nombre: </strong>"+elementosCliente.nombre+"</p>";
-    contenidoTabla += "<p><strong>Apellido: </strong>"+elementosCliente.apellido+"</p>";
-    contenidoTabla += "<p><strong>Ingresos: </strong>"+elementosCliente.ingresos+"</p>";
-    contenidoTabla += "<p><strong>Egresos: </strong>"+elementosCliente.egresos+"</p>";
-    }
-    cmpTabla.innerHTML = contenidoTabla
+    contenidoTabla += "<p><strong>Cédula: </strong>"+clienteExistente.cedula+"</p>";
+    contenidoTabla += "<p><strong>Nombre: </strong>"+clienteExistente.nombre+"</p>";
+    contenidoTabla += "<p><strong>Apellido: </strong>"+clienteExistente.apellido+"</p>";
+    contenidoTabla += "<p><strong>Ingresos: </strong>"+clienteExistente.ingresos+"</p>";
+    contenidoTabla += "<p><strong>Egresos: </strong>"+clienteExistente.egresos+"</p>";
+
+    cmpTabla.innerHTML = contenidoTabla;
 
   } else {
-
-    alert("El cliente no fue encontrado")
-
+    alert("El cliente no fue encontrado");
   }
 }
+
+function calcularCredito(){
+  if (!clienteSeleccionado){
+    alert("Primero busca un cliente");
+    return;
+  }
+  let elementosCliente;
+  let contenidoTabla = "";
+  let cmpTabla = document.getElementById("resultadoCredito");
+
+  let ingresos = clienteSeleccionado.ingresos;
+  let egresos = clienteSeleccionado.egresos;
+
+  let monto = parseFloat(document.getElementById("montoCredito").value);
+  let plazo = parseFloat(document.getElementById("plazoCredito").value);
+  let tasa = parseFloat(document.getElementById("tasaInteres").value);
+
+  let disponible = calcularDisponible(ingresos, egresos);
+  let capacidad = calcularCapacidadPago(disponible);
+  let interes = calcularInteresesSimple(plazo, monto, tasa);
+  let total = calcularTotalPagar(monto, interes);
+  let cuota = calcularCuotaMensual(total, plazo);
+  let aprobado = aprobarCredito(capacidad, cuota);
+
+    if (aprobado) {
+        cmpTabla.className = "aprobado";
+    } else {
+        cmpTabla.className = "rechazado";
+    }
+
+    contenidoTabla += "<p>Capacidad de pago: "+capacidad.toFixed(2)+"</p><br>";
+    contenidoTabla += "<p>Total a pagar: "+total.toFixed(2)+"</p><br>";
+    contenidoTabla += "<p>Cuota mensual: "+cuota.toFixed(2)+"</p><br>";
+    contenidoTabla += "<p>Resultado: "+(aprobado ? "APROBADO" : "RECHAZADO")+"</p><br>";
+    cmpTabla.innerHTML = contenidoTabla
+    limpiar()
+  }
+
+
