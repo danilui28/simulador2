@@ -23,6 +23,10 @@ function ocultarSecciones(){
   let componente3 = document.getElementById("credito");
   let listaClass3 = componente3.classList;
   listaClass3.remove("activa");
+
+  let componente4 = document.getElementById("listaCreditos");
+  let listaClass4 = componente4.classList;
+  listaClass4.remove("activa");
 }
 
 function mostrarSeccion(id){
@@ -36,7 +40,8 @@ function mostrarSeccion(id){
 function guardarTasa(){
   let tasa = recuperarFloat("tasaInteres");
   if(tasa>=10 && tasa<=20){
-    mostrarTexto("mensajeTasa","Tasa configurada correctamente: "+tasa+"%")    
+    mostrarTexto("mensajeTasa","Tasa configurada correctamente: "+tasa+"%")  
+      tasaInteres = tasa;
   } else {
     mostrarTexto("mensajeTasa","La tasa debe estar entre 10% y 20%")
   }
@@ -166,6 +171,7 @@ function calcularCredito(){
   let elementosCliente;
   let contenidoTabla = "";
   let cmpTabla = document.getElementById("resultadoCredito");
+  let asignar = document.getElementById("btnAsignarCredito");
 
   let ingresos = clienteSeleccionado.ingresos;
   let egresos = clienteSeleccionado.egresos;
@@ -181,10 +187,18 @@ function calcularCredito(){
   let cuota = calcularCuotaMensual(total, plazo);
   let aprobado = aprobarCredito(capacidad, cuota);
 
+  montoCalculado = monto;
+  plazoCalculado = plazo;
+  cuotaCalculada = cuota;
+  creditoAprobado = aprobado;
+
     if (aprobado) {
         cmpTabla.className = "aprobado";
+        asignar.disabled = false;
+
     } else {
         cmpTabla.className = "rechazado";
+        asignar.disabled = true;
     }
 
     contenidoTabla += "<p>Capacidad de pago: "+capacidad.toFixed(2)+"</p><br>";
@@ -192,7 +206,30 @@ function calcularCredito(){
     contenidoTabla += "<p>Cuota mensual: "+cuota.toFixed(2)+"</p><br>";
     contenidoTabla += "<p>Resultado: "+(aprobado ? "APROBADO" : "RECHAZADO")+"</p><br>";
     cmpTabla.innerHTML = contenidoTabla
-    limpiar()
   }
 
+function solicitarCredito(){
+  if (!clienteSeleccionado){
+    alert("Primero busca un cliente");
+    return;
+  }
+    let clienteExistente = buscarCliente(cedula);
 
+  if (clienteExistente == null){
+
+  let credito = {
+
+    cedula: clienteSeleccionado.cedula,
+    nombre: clienteSeleccionado.nombre,
+    apellido: clienteSeleccionado.apellido,
+    monto: montoCalculado,
+    tasa: tasaInteres,
+    plazo: plazoIngresado,
+    cuota: cuotaCalculada
+
+  }
+  creditos.push(credito);
+  } else {
+    alert("El cliente ya tiene un crédito asignado");
+  }
+}
