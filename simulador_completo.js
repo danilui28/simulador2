@@ -233,3 +233,37 @@ function solicitarCredito(){
     alert("El cliente ya tiene un crédito asignado");
   }
 }
+
+function buscarCreditos(cedula){
+  let creditosEncontrados = [];
+  for(let i = 0; i < creditos.length; i++){
+    if(creditos[i].cedula == cedula){
+      let elementoCredito = creditos[i];
+      if(elementoCredito.cedula == cedula){
+        creditosEncontrados.push(elementoCredito);
+      }
+    }
+  }
+  return creditosEncontrados;
+}
+
+function pintarCreditos(){
+  for(let i = 0; i < creditos.length; i++){
+    let elementoCredito = creditos[i];
+    let contenidoTabla = "";
+    let cmpTabla = document.getElementById("tablaCreditos");
+
+    contenidoTabla += "<tr>";
+    contenidoTabla += "<td>"+elementoCredito.cedula+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.nombre+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.apellido+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.monto+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.tasa+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.plazo+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.cuota+"</td>";
+    contenidoTabla += "<td>";
+    contenidoTabla += "<button>Eliminar</button>";
+    contenidoTabla += "</td></tr>";
+    }
+    cmpTabla.innerHTML = contenidoTabla
+  }
