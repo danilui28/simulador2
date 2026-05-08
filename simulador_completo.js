@@ -1,6 +1,56 @@
 
-  let clientes = [];
-  let creditos = [];
+  let clientes = [
+  {
+    cedula: "1712345678",
+    nombre: "Juan",
+    apellido: "Pérez",
+    ingresos: 1200,
+    egresos: 500
+  },
+  {
+    cedula: "1723456789",
+    nombre: "María",
+    apellido: "Gómez",
+    ingresos: 1500,
+    egresos: 600
+  },
+  {
+    cedula: "1734567890",
+    nombre: "Carlos",
+    apellido: "Ramírez",
+    ingresos: 900,
+    egresos: 350
+  }
+  ];
+  let creditos = [
+      {
+    cedula: "1712345678",
+    nombre: "Juan",
+    apellido: "Pérez",
+    monto: 3000,
+    tasa: 15,
+    plazo: 12,
+    cuota: 287.50
+  },
+  {
+    cedula: "1723456789",
+    nombre: "María",
+    apellido: "Gómez",
+    monto: 5000,
+    tasa: 14,
+    plazo: 24,
+    cuota: 237.50
+  },
+  {
+    cedula: "1734567890",
+    nombre: "Carlos",
+    apellido: "Ramírez",
+    monto: 1500,
+    tasa: 16,
+    plazo: 6,
+    cuota: 290.00
+  }
+  ];
 
   let tasaInteres = 15;
   let clienteSeleccionado = null;
@@ -213,25 +263,16 @@ function solicitarCredito(){
     alert("Primero busca un cliente");
     return;
   }
-    let clienteExistente = buscarCliente(cedula);
-
-  if (clienteExistente == null){
-
   let credito = {
-
     cedula: clienteSeleccionado.cedula,
     nombre: clienteSeleccionado.nombre,
     apellido: clienteSeleccionado.apellido,
     monto: montoCalculado,
     tasa: tasaInteres,
-    plazo: plazoIngresado,
+    plazo: plazoCalculado,
     cuota: cuotaCalculada
-
   }
   creditos.push(credito);
-  } else {
-    alert("El cliente ya tiene un crédito asignado");
-  }
 }
 
 function buscarCreditos(cedula){
@@ -247,23 +288,31 @@ function buscarCreditos(cedula){
   return creditosEncontrados;
 }
 
-function pintarCreditos(){
-  for(let i = 0; i < creditos.length; i++){
-    let elementoCredito = creditos[i];
-    let contenidoTabla = "";
-    let cmpTabla = document.getElementById("tablaCreditos");
+function pintarCreditos(creditosCliente){
+  let contenidoTabla = "";
+  let cmpTabla = document.getElementById("tablaCreditos");
+
+  for(let i = 0; i < creditosCliente.length; i++){
+
+    let elementoCredito = creditosCliente[i];
 
     contenidoTabla += "<tr>";
     contenidoTabla += "<td>"+elementoCredito.cedula+"</td>";
     contenidoTabla += "<td>"+elementoCredito.nombre+"</td>";
     contenidoTabla += "<td>"+elementoCredito.apellido+"</td>";
     contenidoTabla += "<td>"+elementoCredito.monto+"</td>";
-    contenidoTabla += "<td>"+elementoCredito.tasa+"</td>";
-    contenidoTabla += "<td>"+elementoCredito.plazo+"</td>";
-    contenidoTabla += "<td>"+elementoCredito.cuota+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.tasa+"%"+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.plazo+" meses"+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.cuota.toFixed(2)+"</td>";
     contenidoTabla += "<td>";
     contenidoTabla += "<button>Eliminar</button>";
     contenidoTabla += "</td></tr>";
     }
     cmpTabla.innerHTML = contenidoTabla
   }
+
+function buscarCreditosCliente(){
+  let cedula = recuperaraTexto("buscarCedulaListado");
+  let creditosCliente = buscarCreditos(cedula);
+  pintarCreditos(creditosCliente);
+}
