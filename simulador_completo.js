@@ -64,6 +64,7 @@
   let montoCalculado = 0;
   let plazoCalculado = 0;
   let creditoAprobado = false;
+  let MontoMaximo = 1000;
 
   
 //Para recuperar o mostrar información usar los métodos de la clase utilitarios, puede agregar métodos adicionales en utilitarios
@@ -100,10 +101,21 @@ function mostrarSeccion(id){
 function guardarTasa(){
   let tasa = recuperarFloat("tasaInteres");
   if(tasa>=10 && tasa<=20){
-    mostrarTexto("mensajeTasa","Tasa configurada correctamente: "+tasa+"%")  
+    mostrarTexto("mensajeMonto","Tasa configurada correctamente: "+tasa+"%")  
       tasaInteres = tasa;
   } else {
-    mostrarTexto("mensajeTasa","La tasa debe estar entre 10% y 20%")
+    mostrarTexto("mensajeMonto","La tasa debe estar entre 10% y 20%")
+  }
+}
+
+function guardarMaximo(){
+  let montoMax = recuperarFloat("montoMaximo");
+  if(montoMax>=1000 && montoMax<=10000){
+    mostrarTexto("mensajeTasa","Tasa configurada correctamente: "+montoMax)  
+      MontoMaximo = montoMax;
+  } else {
+    mostrarTexto("mensajeTasa","El monto debe ser inferior a 10000")
+    mostrarTextoEnCaja("montoMaximo", "")
   }
 }
 
