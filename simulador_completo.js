@@ -115,7 +115,7 @@ function guardarTasa(){
 function guardarMaximo(){
   let montoMax = recuperarFloat("montoMaximo");
   if(montoMax>=1000 && montoMax<=10000){
-    mostrarTexto("mensajeTasa","Tasa configurada correctamente: "+montoMax)  
+    mostrarTexto("mensajeTasa","El monto ha sido configurado correctamente: "+montoMax)  
       MontoMaximo = montoMax;
   } else {
     mostrarTexto("mensajeTasa","El monto debe ser inferior a 10000")
