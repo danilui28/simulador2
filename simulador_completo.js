@@ -88,6 +88,10 @@ function ocultarSecciones(){
   let componente5 = document.getElementById("seccionCompleta");
   let listaClass5 = componente5.classList;
   listaClass5.remove("activa");
+
+  let componente6 = document.getElementById("creditosVIP");
+  let listaClass6 = componente6.classList;
+  listaClass6.remove("activa");
 }
 
 function mostrarSeccion(id){
@@ -418,4 +422,43 @@ function buscarCreditosCliente(){
   let cedula = recuperaraTexto("buscarCedulaListado");
   let creditosCliente = buscarCreditos(cedula);
   pintarCreditos(creditosCliente);
+}
+
+function buscarCreditosVIP(){
+  let creditosVIPEncontrados = [];
+  for(let i = 0; i < creditos.length; i++){
+      let elementoCredito = creditos[i];
+      if(elementoCredito.monto >= 5000){
+        creditosVIPEncontrados.push(elementoCredito);
+    }
+  }
+  return creditosVIPEncontrados;
+}
+
+function pintarCreditosVIP(creditosVIP){
+  let contenidoTabla = "";
+  let cmpTabla = document.getElementById("tablaCreditosVIP");
+
+  for(let i = 0; i < creditosVIP.length; i++){
+
+    let elementoCredito = creditosVIP[i];
+
+    contenidoTabla += "<tr>";
+    contenidoTabla += "<td>"+elementoCredito.cedula+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.nombre+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.apellido+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.monto+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.tasa+"%"+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.plazo+" meses"+"</td>";
+    contenidoTabla += "<td>"+elementoCredito.cuota.toFixed(2)+"</td>";
+    contenidoTabla += "<td>";
+    contenidoTabla += "<button>Eliminar</button>";
+    contenidoTabla += "</td></tr>";
+    }
+    cmpTabla.innerHTML = contenidoTabla
+  }
+
+function mostrarCreditosVIP(){
+  let creditosVIP = buscarCreditosVIP();
+  pintarCreditosVIP(creditosVIP);
 }

@@ -16,6 +16,7 @@
   <button onclick="mostrarSeccion('clientes')">Clientes</button>
   <button onclick="mostrarSeccion('credito')">Créditos</button>
   <button onclick="mostrarSeccion('listaCreditos')">Créditos Registrados</button>
+  <button onclick="mostrarSeccion('creditosVIP')">Créditos VIP</button>
   <button onclick="mostrarSeccion('seccionCompleta')">Contactos</button>
 </nav>
 
@@ -150,6 +151,7 @@
         <th>Tasa</th>
         <th>Plazo</th>
         <th>Cuota</th>
+        <th>Acciones</th>
       </tr>
     </thead>
     <tbody id="tablaCreditos">
@@ -181,6 +183,37 @@
           <td>16%</td>
           <td>6 meses</td>
           <td>290.00</td>
+          <td><button>Eliminar</button></td>
+        </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="creditosVIP">
+  <h2>Créditos VIP</h2>
+  <button onclick="mostrarCreditosVIP()">Mostrar</button>
+  <table>
+    <thead>
+      <tr>
+        <th>Cédula</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Monto</th>
+        <th>Tasa</th>
+        <th>Plazo</th>
+        <th>Cuota</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaCreditosVIP">
+        <tr>
+          <td>1723456789</td>
+          <td>María</td>
+          <td>Gómez</td>
+          <td>5000</td>
+          <td>14%</td>
+          <td>24 meses</td>
+          <td>237.50</td>
           <td><button>Eliminar</button></td>
         </tr>
     </tbody>
