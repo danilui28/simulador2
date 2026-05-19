@@ -5,21 +5,27 @@
     nombre: "Juan",
     apellido: "Pérez",
     ingresos: 1200,
-    egresos: 500
+    egresos: 500,
+    email: "juanperez2008@gmail.com",
+    telefono: "0998762023"
   },
   {
     cedula: "1723456789",
     nombre: "María",
     apellido: "Gómez",
     ingresos: 1500,
-    egresos: 600
+    egresos: 600,
+    email: "mariagomez20@gmail.com",
+    telefono: "0987731980"
   },
   {
     cedula: "1734567890",
     nombre: "Carlos",
     apellido: "Ramírez",
     ingresos: 900,
-    egresos: 350
+    egresos: 350,
+    email: "CarlitosRam18@gmail.com",
+    telefono: "0967893344"
   }
   ];
   let creditos = [
@@ -77,6 +83,10 @@ function ocultarSecciones(){
   let componente4 = document.getElementById("listaCreditos");
   let listaClass4 = componente4.classList;
   listaClass4.remove("activa");
+
+  let componente5 = document.getElementById("seccionCompleta");
+  let listaClass5 = componente5.classList;
+  listaClass5.remove("activa");
 }
 
 function mostrarSeccion(id){
@@ -103,6 +113,63 @@ function guardarCliente(){
   let txtapellido = recuperaraTexto("txtApellido")
   let txtingresos = recuperarInt("txtIngresos")
   let txtegresos = recuperarInt("txtEgresos")
+  let txtemail = recuperaraTexto("txtEmail")
+  let txttelefono = recuperaraTexto("txtTelefono")
+
+  if (txtcedula == "") {
+    alert("La cédula es obligatoria");
+    return;
+  }
+
+  if (txtcedula.length != 10) {
+  alert("La cédula debe tener 10 dígitos");
+  return;
+  }
+
+  if (isNaN(txtcedula)) {
+  alert("La cédula solo debe contener números");
+  return;
+  }
+
+  if (txtnombre == "") {
+    alert("El nombre es obligatorio");
+    return;
+  }
+
+  if (txtapellido == "") {
+    alert("El apellido es obligatorio");
+    return;
+  }
+
+  if (txtingresos <= 0 || isNaN(txtingresos)) {
+    alert("Los ingresos deben ser mayores a 0");
+    return;
+  }
+  if (txtegresos < 0 || isNaN(txtegresos)) {
+    alert("Los egresos no pueden ser negativos");
+    return;
+  }
+
+  if (txtegresos > txtingresos) {
+    alert("Los egresos no pueden ser mayores que los ingresos");
+    return;
+  }
+
+    if (txttelefono == "") {
+    alert("El telefono es obligatorio");
+    return;
+  }
+
+  if (txttelefono.length != 10) {
+  alert("El telefono debe tener 10 dígitos");
+  return;
+  }
+
+  if (isNaN(txttelefono)) {
+  alert("El telefono solo debe contener números");
+  return;
+  }
+
 
   let clienteExistente = buscarCliente(txtcedula)
 
@@ -113,8 +180,9 @@ function guardarCliente(){
       nombre: txtnombre,
       apellido: txtapellido,
       ingresos: txtingresos,
-      egresos: txtegresos
-
+      egresos: txtegresos,
+      email: txtemail,
+      telefono: txttelefono
     }
     clientes.push(cliente);
 
@@ -124,6 +192,8 @@ function guardarCliente(){
     clienteExistente.apellido = txtapellido 
     clienteExistente.ingresos = txtingresos 
     clienteExistente.egresos = txtegresos
+    clienteExistente.email = txtemail
+    clienteExistente.telefono = txttelefono
 
     clienteSeleccionado = null
 
@@ -146,6 +216,8 @@ function pintarClientes(){
     contenidoTabla += "<td>"+elementosCliente.apellido+"</td>";
     contenidoTabla += "<td>"+elementosCliente.ingresos+"</td>";
     contenidoTabla += "<td>"+elementosCliente.egresos+"</td>";
+    contenidoTabla += "<td>"+elementosCliente.email+"</td>";
+    contenidoTabla += "<td>"+elementosCliente.telefono+"</td>";
     contenidoTabla += "<td>";
     contenidoTabla += `<button onclick="seleccionarCliente('`+elementosCliente.cedula+`')">Actualizar</button>`;
     contenidoTabla += "<button>Eliminar</button>";
@@ -174,6 +246,8 @@ function seleccionarCliente(cedula) {
     mostrarTextoEnCaja("txtApellido", cliente.apellido)
     mostrarTextoEnCaja("txtIngresos", cliente.ingresos)
     mostrarTextoEnCaja("txtEgresos", cliente.egresos)
+    mostrarTextoEnCaja("txtEmail", cliente.email)
+    mostrarTextoEnCaja("txtTelefono", cliente.telefono)
   }
 }
 
@@ -183,6 +257,8 @@ function limpiar() {
   mostrarTextoEnCaja("txtApellido", "") 
   mostrarTextoEnCaja("txtIngresos", "") 
   mostrarTextoEnCaja("txtEgresos", "")
+  mostrarTextoEnCaja("txtEmail", "")
+  mostrarTextoEnCaja("txtTelefono", "")
   mostrarTextoEnCaja("montoCredito", "")
   mostrarTextoEnCaja("plazoCredito", "")
 }
@@ -190,6 +266,21 @@ function limpiar() {
 function buscarClienteCredito(){
   let cedula = recuperaraTexto("buscarCedulaCredito");
   let clienteExistente = buscarCliente(cedula);
+
+    if (cedula == "") {
+    alert("La cédula es obligatoria");
+    return;
+  }
+
+  if (cedula.length != 10) {
+  alert("La cédula debe tener 10 dígitos");
+  return;
+  }
+
+  if (isNaN(cedula)) {
+  alert("La cédula solo debe contener números");
+  return;
+  }
 
   let cmpTabla = document.getElementById("datosClienteCredito");
 

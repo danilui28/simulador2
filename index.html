@@ -12,11 +12,11 @@
 </header>
 
 <nav>
-  <button onclick="mostrarSeccion('parametros');">Parámetros</button>
-  <button onclick="mostrarSeccion('clientes');">Clientes</button>
-  <button onclick="mostrarSeccion('credito');">Créditos</button>
-  <button onclick="mostrarSeccion('listaCreditos');">Créditos Registrados</button>
-
+  <button onclick="mostrarSeccion('parametros')">Parámetros</button>
+  <button onclick="mostrarSeccion('clientes')">Clientes</button>
+  <button onclick="mostrarSeccion('credito')">Créditos</button>
+  <button onclick="mostrarSeccion('listaCreditos')">Créditos Registrados</button>
+  <button onclick="mostrarSeccion('seccionCompleta')">Contactos</button>
 </nav>
 
 <section id="parametros">
@@ -40,6 +40,8 @@
   <input id="txtApellido" type="text" placeholder="Apellido">
   <input id="txtIngresos" type="number" placeholder="Ingresos">
   <input id="txtEgresos" type="number" placeholder="Egresos">
+  <input id="txtEmail" type="text" placeholder="Email">
+  <input id="txtTelefono" type="text" placeholder="Teléfono">
 
   <br>
 
@@ -54,6 +56,8 @@
         <th>Apellido</th>
         <th>Ingresos</th>
         <th>Egresos</th>
+        <th>Email</th>
+        <th>Teléfono</th>
         <th>Acciones</th>
       </tr>
     </thead>
@@ -64,6 +68,8 @@
           <td>Pérez</td>
           <td>1200</td>
           <td>500</td>
+          <td>juanperez2008@gmail.com</td>
+          <td>0998762023</td>
           <td>
             <button>Actualizar</button>
             <button>Eliminar</button>
@@ -75,6 +81,8 @@
           <td>Gómez</td>
           <td>1500</td>
           <td>600</td>
+          <td>mariagomez20@gmail.com</td>
+          <td>0987731980</td>
           <td>
             <button>Actualizar</button>
             <button>Eliminar</button>
@@ -86,6 +94,8 @@
           <td>Ramírez</td>
           <td>900</td>
           <td>350</td>
+          <td>CarlitosRam18@gmail.com</td>
+          <td>0967893344</td>
           <td>
             <button>Actualizar</button>
             <button>Eliminar</button>
@@ -172,6 +182,10 @@
   </table>
 </section>
 
+<section id="seccionCompleta">
+  <h2>Seccion desarrollada por Luis Macias</h2>
+  <p>Aquí se mostrarán una vista previa de una nueva sección.</p>
+</section>
 
 
 <script src="simulador_completo.js"></script>
